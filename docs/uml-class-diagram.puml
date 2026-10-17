@@ -1,0 +1,54 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+class Main {
+  + {static} main(args: String[]): void
+}
+class OrderFacade {
+  - inventory: InventoryService
+  - payments: PaymentProcessor
+  - shipping: ShippingService
+  - notifications: NotificationService
+  - orders: Map<String, StoredOrder>
+  + OrderFacade()
+  + placeOrder(cart: Cart, customer: Customer): OrderReceipt
+  + cancelOrder(orderId: String): OrderReceipt
+  + getOrder(orderId: String): OrderReceipt
+  + availableStock(productId: String): int
+  + balanceOf(email: String): BigDecimal
+  + notificationsFor(email: String): List<String>
+  - rollback(orderId: String): void
+}
+class InventoryService {
+  - catalog: Map<String, Product>
+  - stock: Map<String, Integer>
+  - reservations: Map<String, Map<String, Integer>>
+  + reserve(orderId: String, cart: Cart): BigDecimal
+  + release(orderId: String): void
+  + availableStock(productId: String): int
+}
+class PaymentProcessor {
+  - balances: Map<String, BigDecimal>
+  - payments: Map<String, Payment>
+  + charge(orderId: String, customer: Customer, amount: BigDecimal): void
+  + refund(orderId: String): void
+  + balanceOf(email: String): BigDecimal
+}
+class ShippingService {
+  - supportedCities: Set<String>
+  - shipments: Map<String, String>
+  + schedule(orderId: String, customer: Customer): String
+  + cancel(orderId: String): void
+  + hasShipment(orderId: String): boolean
+}
+class NotificationService {
+  - outbox: Map<String, List<String>>
+  + send(customer: Customer, receipt: OrderReceipt): void
+  + messagesFor(email: String): List<String>
+}
+Main ..> OrderFacade : uses
+OrderFacade --> InventoryService
+OrderFacade --> PaymentProcessor
+OrderFacade --> ShippingService
+OrderFacade --> NotificationService
+@enduml

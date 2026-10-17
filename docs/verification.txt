@@ -1,0 +1,52 @@
+mkdir -p out/main
+javac --release 17 -Xlint:all -Werror -d out/main src/main/java/kz/aitu/orders/Main.java src/main/java/kz/aitu/orders/facade/OrderFacade.java src/main/java/kz/aitu/orders/model/Cart.java src/main/java/kz/aitu/orders/model/Customer.java src/main/java/kz/aitu/orders/model/OrderException.java src/main/java/kz/aitu/orders/model/OrderReceipt.java src/main/java/kz/aitu/orders/model/OrderStatus.java src/main/java/kz/aitu/orders/model/Product.java src/main/java/kz/aitu/orders/subsystem/InventoryService.java src/main/java/kz/aitu/orders/subsystem/NotificationService.java src/main/java/kz/aitu/orders/subsystem/PaymentProcessor.java src/main/java/kz/aitu/orders/subsystem/ShippingService.java
+mkdir -p out/test
+javac --release 17 -Xlint:all -Werror -cp out/main -d out/test src/test/java/kz/aitu/orders/OrderFacadeTest.java
+java -cp out/main:out/test kz.aitu.orders.OrderFacadeTest
+PASS: Successful order changes stock, balance and notifications
+PASS: Declined payment releases all reserved stock
+PASS: Failed delivery refunds payment and releases stock
+PASS: Insufficient stock does not partially reserve a cart
+PASS: Unknown product leaves stock and balance unchanged
+PASS: Unknown payment account releases stock
+PASS: Cancellation restores all resources and updates status
+PASS: Repeated cancellation never refunds twice
+PASS: Unknown orders cannot be read or cancelled
+PASS: Failed orders are not stored as confirmed orders
+PASS: Cart protects its contents from external mutation
+PASS: Invalid input is rejected before side effects
+PASS: Subsystems work directly without a facade
+PASS: Exact balance is accepted and fully refunded
+PASS: A successful order still works after a failed attempt
+PASS: Orders sharing a customer are cancelled independently
+All 16 tests passed.
+mkdir -p out/main
+javac --release 17 -Xlint:all -Werror -d out/main src/main/java/kz/aitu/orders/Main.java src/main/java/kz/aitu/orders/facade/OrderFacade.java src/main/java/kz/aitu/orders/model/Cart.java src/main/java/kz/aitu/orders/model/Customer.java src/main/java/kz/aitu/orders/model/OrderException.java src/main/java/kz/aitu/orders/model/OrderReceipt.java src/main/java/kz/aitu/orders/model/OrderStatus.java src/main/java/kz/aitu/orders/model/Product.java src/main/java/kz/aitu/orders/subsystem/InventoryService.java src/main/java/kz/aitu/orders/subsystem/NotificationService.java src/main/java/kz/aitu/orders/subsystem/PaymentProcessor.java src/main/java/kz/aitu/orders/subsystem/ShippingService.java
+java -cp out/main kz.aitu.orders.Main
+1. SUCCESSFUL ORDER
+OrderReceipt[orderId=ORD-0001, total=27000.00, status=CONFIRMED, trackingNumber=SHIP-ORD-0001]
+Stock: KEYBOARD=9, MOUSE=18
+Balance: 73000.00 KZT
+
+2. PAYMENT DECLINED
+Order ORD-0002 failed: Payment declined: insufficient balance
+Stock: KEYBOARD=9, MOUSE=18
+Balance: 1000.00 KZT
+
+3. DELIVERY FAILURE WITH REFUND
+Order ORD-0003 failed: Delivery is unavailable in Karaganda
+Stock: KEYBOARD=9, MOUSE=18
+Balance: 73000.00 KZT
+
+4. CANCEL SUCCESSFUL ORDER
+OrderReceipt[orderId=ORD-0001, total=27000.00, status=CANCELLED, trackingNumber=SHIP-ORD-0001]
+Stock: KEYBOARD=10, MOUSE=20
+Balance: 100000.00 KZT
+ORD-0001 CONFIRMED: 27000.00 KZT
+ORD-0001 CANCELLED: 27000.00 KZT
+
+5. REPEATED CANCELLATION
+OrderReceipt[orderId=ORD-0001, total=27000.00, status=CANCELLED, trackingNumber=SHIP-ORD-0001]
+Stock: KEYBOARD=10, MOUSE=20
+Balance: 100000.00 KZT
+Notifications: 2
