@@ -2,6 +2,8 @@
 
 Assignment 4, Software Design Patterns. Sulukhan Aizharykova, SE-2529.
 
+Repository: https://github.com/sulumate/sdp_ass4_Sulukhan_Aizharykova_SE2529
+
 A Java 17 console application where `OrderFacade` coordinates stock reservation, payment, delivery and notifications. Business state is stored in memory. Payments debit demo wallet balances; notifications are saved to an in-memory outbox. No external services or dependencies are required.
 
 ## Run
@@ -64,6 +66,8 @@ Checkout order is reserve stock, charge payment, schedule shipping, send confirm
 
 Validation here used JDK 25.0.1 with `javac --release 17 -Xlint:all -Werror`. Generated class files target Java 17 (major version 61). A separate JDK 17 runtime was not available for execution. The code uses only Java 17 APIs and no preview features.
 
+The included `.github/workflows/java17.yml` installs Temurin JDK 17 and runs the same tests and demonstration on pushes to `main`, pull requests and manual workflow runs. Its first hosted result will be available after the repository is uploaded.
+
 ## Scope
 
 This is a single-process, sequential classroom simulation. It has no database, authentication, real payment gateway, email transport or protection against concurrent requests. Each successful order can be cancelled before any real dispatch is modeled. In-memory compensation cannot recover from a process crash. Real remote refunds or notification failures would require durable transaction state and retry handling.
@@ -76,4 +80,4 @@ This is a single-process, sequential classroom simulation. It has no database, a
 - `docs/verification.txt`: captured test and demo output.
 - `docs/GITHUB_UPLOAD_RU.md`: upload instructions that preserve existing commits.
 
-The report's repository field must be replaced with the actual GitHub URL after upload. No repository has been published automatically.
+The GitHub URL is already included in the report. The local `origin` remote is configured for the repository above; use the upload instructions to publish the prepared commits.
