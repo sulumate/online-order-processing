@@ -31,6 +31,11 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect", request);
     }
 
+    @ExceptionHandler(BusinessException.class)
+    ProblemDetail handleBusinessFailure(BusinessException exception, HttpServletRequest request) {
+        return problem(HttpStatus.UNPROCESSABLE_CONTENT, exception.getCode(), exception.getMessage(), request);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ProblemDetail handleBodyValidation(MethodArgumentNotValidException exception, HttpServletRequest request) {
         ProblemDetail detail = problem(

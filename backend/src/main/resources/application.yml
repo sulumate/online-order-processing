@@ -50,4 +50,6 @@ orderflow:
     seed-users: ${SEED_DEMO_USERS:true}
     customer-password: ${DEMO_CUSTOMER_PASSWORD:student123}
     admin-password: ${DEMO_ADMIN_PASSWORD:admin12345}
+  outbox:
+    publish-delay: ${OUTBOX_PUBLISH_DELAY:PT2S}
 
