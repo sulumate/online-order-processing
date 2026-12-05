@@ -88,6 +88,23 @@ class AuthApiTest {
         assertThat(response.body()).contains("AUTHENTICATION_REQUIRED");
     }
 
+    @Test
+    void acceptsLocalFrontendPreflightFromLoopbackHostnames() throws Exception {
+        for (String origin : java.util.List.of("http://localhost:5173", "http://127.0.0.1:5173")) {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + "/api/v1/auth/login"))
+                    .header("Origin", origin)
+                    .header("Access-Control-Request-Method", "POST")
+                    .method("OPTIONS", HttpRequest.BodyPublishers.noBody())
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.headers().firstValue("Access-Control-Allow-Origin")).contains(origin);
+        }
+    }
+
     private String productJson(String sku) {
         return "{\"sku\":\"" + sku + "\",\"name\":\"Role-protected test product\","
                 + "\"description\":\"Created through an authenticated admin request.\","
