@@ -1,6 +1,7 @@
 package kz.aitu.orders.catalog.api;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import kz.aitu.orders.catalog.ProductService;
@@ -18,6 +19,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/admin/products")
 @Tag(name = "Catalog administration", description = "Role-protected inventory operations")
+@SecurityRequirement(name = "bearerAuth")
 public class ProductAdminController {
     private final ProductService products;
 

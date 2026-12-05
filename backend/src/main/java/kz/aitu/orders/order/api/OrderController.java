@@ -1,6 +1,7 @@
 package kz.aitu.orders.order.api;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -30,6 +31,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/orders")
 @Tag(name = "Orders", description = "Idempotent checkout and customer order lifecycle")
+@SecurityRequirement(name = "bearerAuth")
 public class OrderController {
     private final OrderService orders;
 

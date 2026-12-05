@@ -1,0 +1,30 @@
+name: Container verification
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: containers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate Compose model
+        run: docker compose config --quiet
+      - name: Build backend image
+        run: docker build --file backend/Dockerfile --tag orderflow-backend:test .
+      - name: Build frontend image
+        run: docker build --file frontend/Dockerfile --tag orderflow-frontend:test frontend
